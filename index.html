@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فروشگاه رسمی گروه صنعتی آسکو | سیستم‌های خنک‌کننده خودرو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-isaco-green selection:text-white">
+
+  <!-- Top Corporate Utility Bar -->
+  <div class="bg-isaco-blue-dark text-white text-xs py-2 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          تولیدکننده تخصصی سیستم‌های خنک‌کننده خودرو آسکو
+        </span>
+        <span class="hidden sm:inline text-blue-200">|</span>
+        <span class="hidden sm:inline text-blue-100">ارسال فوری به سراسر کشور (تحویل ۲۴ ساعته تهران)</span>
+      </div>
+      <div class="flex items-center gap-4 text-blue-100">
+        <a href="#verify-section" data-go-verify class="hover:text-emerald-300 transition cursor-pointer">استعلام هولوگرام کالا</a>
+        <span>|</span>
+        <span dir="ltr" class="font-semibold text-white tabular-nums">۰۲۱ - ۴۸۰۰۳</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Logo -->
+      <a href="#home" data-logo-home class="flex items-center gap-2 sm:gap-3 shrink-0 cursor-pointer min-w-0">
+        <img src="./assets/asco-logo.png" alt="لوگوی ASCO" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
+        <div class="hidden sm:block border-r border-slate-200 pr-3 min-w-0">
+          <div class="text-sm font-black tracking-tight text-slate-900 leading-none truncate">آسکو استور</div>
+          <div class="text-[11px] font-semibold text-isaco-green mt-1">سیستم‌های خنک‌کننده موتور و تهویه خودرو</div>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <input
+          id="global-search-input"
+          type="text"
+          placeholder="جستجوی نام محصول، کد فنی (مثلاً ASC-AL-118) یا نام خودرو..."
+          class="w-full bg-slate-100 border border-slate-200 rounded-xl pr-10 pl-4 py-2.5 text-sm focus:outline-none focus:bg-white focus:border-isaco-blue focus:ring-2 focus:ring-isaco-blue/15 transition"
+        />
+        <svg class="w-5 h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.64 5.64a7.5 7.5 0 0011.01 11.01z"/>
+        </svg>
+      </div>
+
+      <!-- Nav Links, Profile & Cart -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-600" id="main-nav">
+          <button data-nav-page="home" class="nav-link px-3 py-2 rounded-xl hover:text-isaco-blue hover:bg-blue-50/70 transition cursor-pointer">صفحه اصلی</button>
+          <button data-nav-page="shop" class="nav-link px-3 py-2 rounded-xl hover:text-isaco-blue hover:bg-blue-50/70 transition cursor-pointer">فروشگاه</button>
+          <button data-nav-page="blog" class="nav-link px-3 py-2 rounded-xl hover:text-isaco-blue hover:bg-blue-50/70 transition cursor-pointer">مجله فنی</button>
+          <button data-nav-page="about" class="nav-link px-3 py-2 rounded-xl hover:text-isaco-blue hover:bg-blue-50/70 transition cursor-pointer">درباره ما</button>
+        </nav>
+
+        <button
+          id="header-auth-btn"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-isaco-green border border-slate-200 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          <span id="header-auth-label" class="max-w-[82px] sm:max-w-none truncate">ورود / ثبت‌نام</span>
+        </button>
+
+        <button
+          id="open-cart-btn"
+          class="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-isaco-blue hover:bg-isaco-green text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">سبد خرید</span>
+          <span id="cart-count-badge" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] sm:text-xs bg-emerald-400 text-slate-950 font-black tabular-nums">۰</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Page Switcher & Quick Search -->
+    <div class="lg:hidden border-t border-slate-100 bg-slate-50/90 px-4 py-2 space-y-2">
+      <div class="flex items-center gap-2 overflow-x-auto text-xs font-bold">
+        <button data-nav-page="home" class="nav-link shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">صفحه اصلی</button>
+        <button data-nav-page="shop" class="nav-link shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">فروشگاه قطعات</button>
+        <button data-nav-page="blog" class="nav-link shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">مجله فنی</button>
+        <button data-nav-page="about" class="nav-link shrink-0 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">درباره ما</button>
+      </div>
+      <div class="md:hidden relative">
+        <input
+          id="mobile-search-input"
+          type="text"
+          placeholder="جستجوی نام محصول، کد فنی (ASC-AL-118) یا خودرو..."
+          class="w-full bg-white border border-slate-200 rounded-xl pr-9 pl-3 py-2 text-xs focus:outline-none focus:border-isaco-blue"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.64 5.64a7.5 7.5 0 0011.01 11.01z"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE: HOME ==================== -->
+  <main id="page-home" class="page-view">
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-tech-grid pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-slate-200/80">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-isaco-blue/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-isaco-green/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-isaco-green/30 shadow-sm text-xs font-bold text-isaco-green">
+            <span class="w-2 h-2 rounded-full bg-isaco-green"></span>
+            <span>تولید مستقیم گروه صنعتی آسکو با گواهینامه ISO و استاندارد OEM</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-[1.25]">
+            تولید تخصصی رادیاتور و
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-isaco-blue to-isaco-green">
+              سیستم‌های خنک‌کننده آسکو
+            </span>
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+            قدیمی‌ترین تولیدکننده مبدل‌های مسی-برنجی در خاورمیانه؛ عرضه مستقیم انواع رادیاتور آلومینیومی و مسی-برنجی، کندانسور، اواپراتور، اینترکولر و رادیاتور بخاری برای خودروهای سواری، سنگین و کشاورزی.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#assembly-stage" class="px-6 py-3.5 rounded-xl bg-gradient-to-l from-isaco-blue to-isaco-blue-light text-white font-bold text-sm shadow-lg shadow-isaco-blue/25 hover:opacity-95 transition flex items-center gap-2">
+              <span>مشاهده رادیاتور سه‌بعدی خودرو</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </a>
+            <a href="#catalog-section" class="px-6 py-3.5 rounded-xl bg-white border-2 border-isaco-green text-isaco-green font-bold text-sm hover:bg-isaco-green hover:text-white transition">
+              مشاهده ۴۶ محصول آسکو
+            </a>
+          </div>
+
+          <!-- Quick Vehicle Chips -->
+          <div class="pt-4">
+            <div class="text-xs font-bold text-slate-500 mb-2.5">انتخاب سریع خودرو:</div>
+            <div class="flex flex-wrap gap-2">
+              <button data-hero-vehicle="peugeot-206" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-isaco-blue hover:text-isaco-blue text-xs font-bold transition cursor-pointer">پژو ۲۰۶ و ۲۰۷</button>
+              <button data-hero-vehicle="pars-405" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-isaco-blue hover:text-isaco-blue text-xs font-bold transition cursor-pointer">پژو ۴۰۵ و پارس</button>
+              <button data-hero-vehicle="ef7-dena" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-isaco-blue hover:text-isaco-blue text-xs font-bold transition cursor-pointer">سمند EF7 و دنا</button>
+              <button data-hero-vehicle="saipa" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-isaco-blue hover:text-isaco-blue text-xs font-bold transition cursor-pointer">پراید و تیبا</button>
+              <button data-hero-vehicle="heavy" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-isaco-blue hover:text-isaco-blue text-xs font-bold transition cursor-pointer">سنگین و کشاورزی</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corporate KPI Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-gradient-to-br from-isaco-blue-dark via-isaco-blue to-isaco-green-dark p-7 text-white shadow-2xl shadow-isaco-blue/25 border border-white/15">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+              <div>
+                <div class="text-xs text-emerald-300 font-bold">گروه صنعتی آسکو</div>
+                <div class="text-xl font-extrabold mt-0.5">بیش از نیم قرن تجربه در خنک‌کاری</div>
+              </div>
+              <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center">
+                <svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-2xl font-black text-emerald-300">۴۶</div>
+                <div class="text-xs text-blue-100 mt-1">مدل محصول فعال کاتالوگ</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-2xl font-black text-white">۱۰۰٪</div>
+                <div class="text-xs text-blue-100 mt-1">ضمانت هولوگرام اصلی</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-2xl font-black text-white">۲۴ ساعته</div>
+                <div class="text-xs text-blue-100 mt-1">ارسال اکسپرس سفارش</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-2xl font-black text-emerald-300">۷۰۰+</div>
+                <div class="text-xs text-blue-100 mt-1">نمایندگی مجاز همکار</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TRUST BADGES & USPs STRIP                                 -->
+  <!-- ========================================================= -->
+  <section class="bg-white border-b border-slate-200/80 py-7">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-isaco-green flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">تضمین ۱۰۰٪ اصالت</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">هولوگرام رسمی و کد فنی معتبر</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-blue-100 text-isaco-blue flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">ارسال اکسپرس ۲۴ ساعته</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">بسته‌بندی ایمن به سراسر کشور</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">۷ روز ضمانت بازگشت</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">تعویض بی‌قید و شرط در مغایرت</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+        <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">مشاوره فنی رایگان</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">تطبیق دقیق قطعه با شاسی خودرو</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISUAL CATEGORIES GRID (دسته‌بندی‌های تصویری پرکاربرد)     -->
+  <!-- ========================================================= -->
+  <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+      <div>
+        <span class="text-xs font-extrabold text-isaco-green tracking-wide">دسترسی سریع به سیستم‌ها</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">دسته‌بندی‌های پرکاربرد قطعات یدکی</h2>
+      </div>
+      <button data-nav-page="shop" class="text-xs sm:text-sm font-bold text-isaco-blue hover:text-isaco-green transition cursor-pointer inline-flex items-center gap-1">
+        <span>مشاهده همه دسته‌ها</span>
+        <span>←</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      <button data-quick-cat="aluminum-radiator" class="group rounded-2xl bg-white border border-slate-200 hover:border-isaco-blue p-4 text-center transition hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 p-2 mb-3 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50 transition">
+          <img src="./assets/products/armco/armco-18.jpg" alt="رادیاتور آلومینیومی" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-800 group-hover:text-isaco-blue">رادیاتور آلومینیومی</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">۲۰۶، ۴۰۵، EF7، دنا</div>
+      </button>
+
+      <button data-quick-cat="copper-brass-radiator" class="group rounded-2xl bg-white border border-slate-200 hover:border-isaco-blue p-4 text-center transition hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 p-2 mb-3 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50 transition">
+          <img src="./assets/products/armco/armco-30.jpg" alt="رادیاتور مسی-برنجی" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-800 group-hover:text-isaco-blue">رادیاتور مسی-برنجی</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">فرگوسن، رومانی، پیکان</div>
+      </button>
+
+      <button data-quick-cat="condenser" class="group rounded-2xl bg-white border border-slate-200 hover:border-isaco-blue p-4 text-center transition hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 p-2 mb-3 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50 transition">
+          <img src="./assets/products/armco/armco-34.jpg" alt="کندانسور" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-800 group-hover:text-isaco-blue">کندانسور</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">۲۰۶، ۴۰۵، L90، پراید</div>
+      </button>
+
+      <button data-quick-cat="evaporator" class="group rounded-2xl bg-white border border-slate-200 hover:border-isaco-blue p-4 text-center transition hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 p-2 mb-3 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50 transition">
+          <img src="./assets/products/armco/armco-38.jpg" alt="اواپراتور" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-800 group-hover:text-isaco-blue">اواپراتور</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">۲۰۶، تیبا، پراید</div>
+      </button>
+
+      <button data-quick-cat="inter-cooler" class="group rounded-2xl bg-white border border-slate-200 hover:border-isaco-blue p-4 text-center transition hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 p-2 mb-3 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50 transition">
+          <img src="./assets/products/armco/armco-39.jpg" alt="اینترکولر" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-800 group-hover:text-isaco-blue">اینترکولر</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">دنا، جک S5، بادسان</div>
+      </button>
+
+      <button data-quick-cat="heater" class="group rounded-2xl bg-white border border-slate-200 hover:border-isaco-blue p-4 text-center transition hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 p-2 mb-3 flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50 transition">
+          <img src="./assets/products/armco/armco-45.jpg" alt="رادیاتور بخاری" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-800 group-hover:text-isaco-blue">رادیاتور بخاری</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">۴۰۵، پراید، پیکان، نیسان</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3D SCROLL-DRIVEN ENGINE & PARTS ASSEMBLY (Three.js)       -->
+  <!-- ========================================================= -->
+  <section id="assembly-stage" class="relative h-[220vh] sm:h-[260vh] bg-slate-950 text-white border-b border-slate-800">
+    <div class="sticky top-0 h-screen overflow-hidden flex items-center bg-dark-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-5 lg:gap-10 items-center h-full pt-24 pb-6 lg:py-20">
+
+        <!-- Right Column: Scroll Progress & Stage Cards -->
+        <div class="lg:col-span-5 space-y-4 z-10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emerald-400 tracking-wide">فناوری نمایش سه‌بعدی Three.js</span>
+            <span id="assembly-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30">
+              حالت دمونتاژ (نمای انفجاری)
+            </span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-black leading-snug">
+            اسکرول کنید تا اجزای رادیاتور خودرو
+            <span class="text-emerald-400">به هم متصل شوند</span>
+          </h2>
+
+          <!-- Progress Bar -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs font-bold mb-2">
+              <span class="text-slate-300">پیشرفت مونتاژ مجموعه رادیاتور و خنک‌کاری</span>
+              <span id="assembly-progress-text" class="text-emerald-400 font-black">۰٪</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="assembly-progress-bar" class="h-full w-0 bg-gradient-to-l from-isaco-green-light to-isaco-blue-light transition-all duration-75"></div>
+            </div>
+            <div class="flex items-center gap-2 mt-3">
+              <button id="btn-explode" class="flex-1 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-isaco-blue text-xs font-bold transition cursor-pointer">
+                نمایش دمونتاژ (۰٪)
+              </button>
+              <button id="btn-assemble" class="flex-1 py-1.5 px-3 rounded-lg bg-isaco-green/20 hover:bg-isaco-green text-emerald-300 hover:text-white border border-isaco-green/40 text-xs font-bold transition cursor-pointer">
+                مونتاژ کامل (۱۰۰٪)
+              </button>
+              <a href="#catalog-section" class="py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 text-xs font-semibold transition">
+                رد شدن ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Compact Mobile Stage Pills -->
+          <div class="grid grid-cols-4 gap-1.5 sm:hidden">
+            <button class="stage-card py-2 px-1 rounded-lg border border-slate-800 bg-slate-900/80 text-[11px] font-bold text-center cursor-pointer" data-part="core" data-progress="0.1">۱. هسته</button>
+            <button class="stage-card py-2 px-1 rounded-lg border border-slate-800 bg-slate-900/80 text-[11px] font-bold text-center cursor-pointer" data-part="tanks" data-progress="0.45">۲. مخزن</button>
+            <button class="stage-card py-2 px-1 rounded-lg border border-slate-800 bg-slate-900/80 text-[11px] font-bold text-center cursor-pointer" data-part="condenser" data-progress="0.72">۳. کندانسور</button>
+            <button class="stage-card py-2 px-1 rounded-lg border border-slate-800 bg-slate-900/80 text-[11px] font-bold text-center cursor-pointer" data-part="intercooler" data-progress="1">۴. تکمیل</button>
+          </div>
+
+          <!-- 4 Interactive Assembly Stages -->
+          <div class="space-y-2.5 hidden sm:block">
+            <div class="stage-card p-3.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer" data-part="core" data-progress="0.1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-white">۱. هسته رادیاتور آلومینیومی و پره‌های لووری</span>
+                <span class="text-[11px] font-mono text-blue-300">ASC-AL-118</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">لوله‌های پهن آلومینیومی با پره‌های متراکم جهت حداکثر تبادل حرارت.</p>
+            </div>
+
+            <div class="stage-card p-3.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer" data-part="tanks" data-progress="0.45">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-white">۲. نصب مخزن‌های بالا و پایین و مجموعه فن</span>
+                <span class="text-[11px] font-mono text-emerald-300">ASC-AL-101</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">مخازن مقاوم PA66 با درب فشاری رادیاتور و قاب فن دوگانه الکتریکی.</p>
+            </div>
+
+            <div class="stage-card p-3.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer" data-part="condenser" data-progress="0.72">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-white">۳. قرارگیری کندانسور میکروچنل کولر</span>
+                <span class="text-[11px] font-mono text-blue-300">ASC-CN-134</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">هم‌ترازی کندانسور جلویی همراه با رسیور درایر جهت خنک‌کاری گاز مبرد.</p>
+            </div>
+
+            <div class="stage-card p-3.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer" data-part="intercooler" data-progress="1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-white">۴. اتصال اینترکولر، بخاری و چرخش فن‌ها</span>
+                <span class="text-[11px] font-mono text-emerald-300">READY 100%</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">مونتاژ کامل مجموعه خنک‌کاری آسکو و تست سرعت چرخش فن‌های دوگانه.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column: Three.js WebGL Viewport -->
+        <div class="lg:col-span-7 relative h-[48vh] sm:h-[62vh] lg:h-[75vh] rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-950/95 shadow-2xl overflow-hidden">
+          <canvas id="isaco-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+          <!-- HUD Overlays -->
+          <div class="absolute top-4 right-4 left-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
+            <span class="px-3 py-1 rounded-lg bg-slate-950/75 border border-white/10 text-[11px] font-mono text-emerald-300">
+              WEBGL 3D + REAL PHOTO
+            </span>
+            <button
+              id="toggle-photo-cards-btn"
+              type="button"
+              class="pointer-events-auto px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold backdrop-blur-xs transition cursor-pointer"
+            >
+              عکس واقعی قطعات: روشن
+            </button>
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none text-xs text-slate-400">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-950/75 border border-white/10">
+              برای چرخش سه‌بعدی، مدل را با ماوس بکشید
+            </span>
+            <span class="hidden sm:inline px-3 py-1.5 rounded-lg bg-isaco-blue/30 border border-isaco-blue/40 text-blue-200 font-semibold">
+              مدل سه‌بعدی سیستم خنک‌کننده آسکو
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PRODUCT CATALOG & VEHICLE FILTERS                         -->
+  <!-- ========================================================= -->
+  <section id="catalog-section" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold text-isaco-green uppercase tracking-wider">کاتالوگ آنلاین قطعات شرکتی</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">انتخاب قطعه بر اساس خودرو و سیستم</h2>
+      </div>
+      <div id="products-count" class="text-sm font-bold text-isaco-blue bg-blue-50 px-4 py-2 rounded-xl border border-blue-100">
+        ۴۶ محصول یافت شد
+      </div>
+    </div>
+
+    <!-- Vehicle Selector Grid -->
+    <div id="vehicle-filter-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6"></div>
+
+    <!-- System Category Pills -->
+    <div id="category-filter-list" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <!-- Products Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- View All in Shop CTA -->
+    <div class="mt-10 text-center">
+      <button id="home-view-all-shop" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-isaco-blue hover:bg-isaco-green text-white font-bold text-sm transition cursor-pointer shadow-lg shadow-isaco-blue/20">
+        <span>مشاهده همه محصولات و فیلترهای پیشرفته در فروشگاه</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PROMOTIONAL CAMPAIGN BANNERS (بنرهای تبلیغاتی میانی)      -->
+  <!-- ========================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-isaco-blue-dark via-isaco-blue to-blue-700 text-white p-7 sm:p-8 flex items-center justify-between gap-4 shadow-xl">
+        <div class="space-y-3 relative z-10">
+          <span class="inline-flex px-3 py-1 rounded-full bg-white/15 text-emerald-300 text-xs font-bold">پیشنهاد ویژه فصل گرما</span>
+          <h3 class="text-xl sm:text-2xl font-black leading-snug">انواع رادیاتور آب ترافیکی و دو لول آسکو</h3>
+          <p class="text-xs sm:text-sm text-blue-100 max-w-xs">مناسب پژو ۲۰۶، ۴۰۵، سمند EF7 و دنا با گارانتی نشتی‌آزمایی کارخانه.</p>
+          <button data-quick-cat="aluminum-radiator" class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+            <span>خرید رادیاتور آلومینیومی</span>
+            <span>←</span>
+          </button>
+        </div>
+        <div class="hidden sm:flex w-28 h-28 rounded-2xl bg-white p-2.5 shrink-0 shadow-lg rotate-3 items-center justify-center">
+          <img src="./assets/products/armco/armco-17.jpg" alt="رادیاتور آب ۲۰۶ ترافیکی آسکو" loading="lazy" class="w-full h-full object-contain" />
+        </div>
+      </div>
+
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-slate-900 via-isaco-green-dark to-isaco-green text-white p-7 sm:p-8 flex items-center justify-between gap-4 shadow-xl">
+        <div class="space-y-3 relative z-10">
+          <span class="inline-flex px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold">موتورهای توربوشارژ</span>
+          <h3 class="text-xl sm:text-2xl font-black leading-snug">اینترکولر و کندانسور با بازده حرارتی بالا</h3>
+          <p class="text-xs sm:text-sm text-emerald-100 max-w-xs">افزایش توان موتور دنا، جک S5 و بهبود سرمای کولر در ترافیک شهری.</p>
+          <button data-quick-cat="inter-cooler" class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+            <span>مشاهده اینترکولرها</span>
+            <span>←</span>
+          </button>
+        </div>
+        <div class="hidden sm:flex w-28 h-28 rounded-2xl bg-white p-2.5 shrink-0 shadow-lg -rotate-3 items-center justify-center">
+          <img src="./assets/products/armco/armco-39.jpg" alt="اینترکولر دنا آسکو" loading="lazy" class="w-full h-full object-contain" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HOW IT WORKS & OEM BRANDS (فرآیند خرید و برندهای همکار)   -->
+  <!-- ========================================================= -->
+  <section class="bg-white border-y border-slate-200/80 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold text-isaco-green tracking-wide">خرید سریع، ساده و مطمئن</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">در ۳ مرحله قطعه اصلی خود را تحویل بگیرید</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 mb-12">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 relative">
+          <span class="w-9 h-9 rounded-xl bg-isaco-blue text-white font-black text-sm flex items-center justify-center mb-4">۱</span>
+          <h3 class="font-extrabold text-slate-900 mb-1.5">انتخاب خودرو یا کد فنی</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">نام خودرو، مدل موتور (TU5 / EF7 / XU7) یا کد فنی قطعه را وارد کنید تا فقط قطعات سازگار نمایش داده شوند.</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 relative">
+          <span class="w-9 h-9 rounded-xl bg-isaco-green text-white font-black text-sm flex items-center justify-center mb-4">۲</span>
+          <h3 class="font-extrabold text-slate-900 mb-1.5">بررسی اصالت و ثبت سفارش</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">مشخصات فنی، موجودی انبار مرکزی و گارانتی قطعه را بررسی کرده و در کمتر از یک دقیقه سفارش خود را ثبت کنید.</p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 relative">
+          <span class="w-9 h-9 rounded-xl bg-slate-900 text-emerald-300 font-black text-sm flex items-center justify-center mb-4">۳</span>
+          <h3 class="font-extrabold text-slate-900 mb-1.5">ارسال ایمن و تحویل فوری</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">قطعه همراه با هولوگرام اصالت و فاکتور رسمی بسته‌بندی شده و با پیک اکسپرس تهران یا پست ویژه ارسال می‌شود.</p>
+        </div>
+      </div>
+
+      <!-- Trusted OEM Brands Strip -->
+      <div class="pt-8 border-t border-slate-200/70">
+        <div class="text-center text-xs font-bold text-slate-500 mb-5">تامین‌کنندگان و برندهای معتبر شرکتی همکار:</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-black text-isaco-blue tracking-wider text-sm">ASCO</div>
+          <div class="h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-black text-slate-700 tracking-wider text-sm">IKCO</div>
+          <div class="h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-black text-isaco-green tracking-wider text-sm">CROUSE+</div>
+          <div class="h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-black text-slate-700 tracking-wider text-sm">TEXTAR</div>
+          <div class="h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-black text-blue-700 tracking-wider text-sm">SERKAN</div>
+          <div class="h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center font-black text-slate-700 tracking-wider text-sm">BOSCH</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- HOLOGRAM & PART CODE VERIFICATION BANNER                  -->
+  <!-- ========================================================= -->
+  <section id="verify-section" class="py-14 bg-gradient-to-l from-isaco-blue-dark via-isaco-blue to-isaco-green-dark text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-bold mb-4">
+        سامانه استعلام اصالت کالا
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black mb-3">بررسی کد فنی و هولوگرام قطعه آسکو</h2>
+      <p class="text-blue-100 text-sm sm:text-base mb-7">
+        کد فنی درج‌شده روی بسته‌بندی (مثلاً <span dir="ltr" class="font-mono font-bold text-emerald-300">ASC-AL-118</span>) را وارد کنید تا اصالت و سازگاری قطعه بررسی شود.
+      </p>
+
+      <form id="verify-code-form" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+        <input
+          id="verify-code-input"
+          type="text"
+          dir="ltr"
+          placeholder="ASC-AL-118"
+          class="flex-1 px-4 py-3.5 rounded-xl bg-white text-slate-900 font-mono text-sm focus:outline-none focus:ring-4 focus:ring-emerald-400/40"
+        />
+        <button type="submit" class="px-7 py-3.5 rounded-xl bg-isaco-green hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer shadow-lg">
+          استعلام اصالت
+        </button>
+      </form>
+
+      <div id="verify-result" class="hidden max-w-xl mx-auto text-right"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- AUTO TIPS & BUYING GUIDE (مجله فنی و راهنمای خرید)         -->
+  <!-- ========================================================= -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      <div>
+        <span class="text-xs font-extrabold text-isaco-green tracking-wide">مجله تخصصی آسکو</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">راهنمای نگهداری خودرو و تشخیص قطعه اصل</h2>
+      </div>
+      <button data-nav-page="blog" class="text-xs sm:text-sm font-extrabold text-isaco-blue hover:text-isaco-green transition cursor-pointer inline-flex items-center gap-1">
+        <span>مشاهده همه مقالات مجله فنی</span>
+        <span>←</span>
+      </button>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <article data-open-article="1" class="group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col cursor-pointer">
+        <div class="h-44 bg-slate-50 flex items-center justify-center p-4 border-b border-slate-100">
+          <img src="./assets/products/armco/armco-18.jpg" alt="تفاوت رادیاتور آلومینیومی و مسی-برنجی" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="inline-flex w-fit px-2.5 py-0.5 rounded-md bg-blue-50 text-isaco-blue text-[11px] font-bold mb-2">راهنمای خرید</span>
+          <h3 class="font-extrabold text-slate-900 group-hover:text-isaco-blue text-base leading-snug mb-2 transition">تفاوت رادیاتور آلومینیومی و مسی-برنجی در خودروها چیست؟</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">مقایسه وزن، دوام، راندمان انتقال حرارت و کاربرد خودروهای سواری و ماشین‌آلات سنگین.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <span>زمان مطالعه: ۴ دقیقه</span>
+            <span class="font-bold text-isaco-green">مطالعه مقاله ←</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-open-article="2" class="group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col cursor-pointer">
+        <div class="h-44 bg-slate-50 flex items-center justify-center p-4 border-b border-slate-100">
+          <img src="./assets/products/armco/armco-45.jpg" alt="جلوگیری از رسوب رادیاتور" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="inline-flex w-fit px-2.5 py-0.5 rounded-md bg-emerald-50 text-isaco-green text-[11px] font-bold mb-2">سرویس و نگهداری</span>
+          <h3 class="font-extrabold text-slate-900 group-hover:text-isaco-blue text-base leading-snug mb-2 transition">چگونه از رسوب گرفتن رادیاتور آب و بخاری جلوگیری کنیم؟</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">استفاده از ضدیخ استاندارد، آب مقطر و بازه تعویض صحیح مایع خنک‌کننده خودرو.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <span>زمان مطالعه: ۳ دقیقه</span>
+            <span class="font-bold text-isaco-green">مطالعه مقاله ←</span>
+          </div>
+        </div>
+      </article>
+
+      <article data-open-article="3" class="group rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col cursor-pointer">
+        <div class="h-44 bg-slate-50 flex items-center justify-center p-4 border-b border-slate-100">
+          <img src="./assets/products/armco/armco-34.jpg" alt="نقش کندانسور و اواپراتور" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="inline-flex w-fit px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-bold mb-2">عیب‌یابی سیستم خنک‌کاری</span>
+          <h3 class="font-extrabold text-slate-900 group-hover:text-isaco-blue text-base leading-snug mb-2 transition">نقش کندانسور و اواپراتور در راندمان کولر خودرو چیست؟</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">آشنایی با وظیفه کندانسور، اواپراتور و نشانه‌های کاهش سرمای کولر در فصل گرم.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <span>زمان مطالعه: ۴ دقیقه</span>
+            <span class="font-bold text-isaco-green">مطالعه مقاله ←</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FAQ ACCORDION (سوالات متداول خریداران)                    -->
+  <!-- ========================================================= -->
+  <section class="pb-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-8">
+      <span class="text-xs font-extrabold text-isaco-green tracking-wide">پاسخ به پرسش‌های شما</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">سوالات متداول خرید قطعات یدکی</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="group rounded-2xl bg-white border border-slate-200 p-5 shadow-xs" open>
+        <summary class="flex items-center justify-between gap-3 font-extrabold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+          <span>چگونه از اصالت قطعات شرکتی آسکو مطمئن شوم؟</span>
+          <span class="text-isaco-blue font-black text-lg transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
+          تمامی قطعات با بسته‌بندی پلمپ، هولوگرام رسمی و کد فنی شرکتی عرضه می‌شوند. علاوه بر استعلام آنلاین در همین صفحه، می‌توانید بارکد درج‌شده روی جعبه را از طریق سامانه پیامکی آسکو استعلام کنید.
+        </p>
+      </details>
+
+      <details class="group rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+        <summary class="flex items-center justify-between gap-3 font-extrabold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+          <span>ارسال سفارش‌ها به تهران و شهرستان چقدر زمان می‌برد؟</span>
+          <span class="text-isaco-blue font-black text-lg transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
+          سفارش‌های شهر تهران ظرف ۲۴ ساعت کاری با پیک اکسپرس تحویل داده می‌شوند. سفارش‌های شهرستان نیز از طریق پست ویژه یا تیپاکس ظرف ۲ تا ۴ روز کاری با بسته‌بندی ایمن به دست شما می‌رسد.
+        </p>
+      </details>
+
+      <details class="group rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+        <summary class="flex items-center justify-between gap-3 font-extrabold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+          <span>اگر قطعه با خودروی من سازگار نبود امکان مرجوعی وجود دارد؟</span>
+          <span class="text-isaco-blue font-black text-lg transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
+          بله، تا ۷ روز پس از تحویل در صورت باز نشدن پلمپ قطعه و سالم بودن هولوگرام، امکان تعویض با قطعه صحیح یا عودت کامل وجه وجود دارد.
+        </p>
+      </details>
+
+      <details class="group rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+        <summary class="flex items-center justify-between gap-3 font-extrabold text-sm sm:text-base text-slate-900 cursor-pointer list-none">
+          <span>آیا قبل از خرید امکان مشاوره فنی برای انتخاب قطعه هست؟</span>
+          <span class="text-isaco-blue font-black text-lg transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100">
+          کارشناسان فنی ما همه‌روزه از شنبه تا پنج‌شنبه ساعت ۸ الی ۲۰ از طریق شماره ۰۲۱-۴۸۰۰۳ آماده راهنمایی شما برای انتخاب دقیق رادیاتور، کندانسور، اواپراتور، اینترکولر و بخاری مناسب خودروی شما هستند.
+        </p>
+      </details>
+    </div>
+  </section>
+  </main>
+
+  <!-- ==================== PAGE: SHOP (فروشگاه و کارت محصول) ==================== -->
+  <section id="page-shop" class="page-view hidden py-10 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6"></section>
+
+  <!-- ==================== PAGE: ABOUT US (درباره ما) ==================== -->
+  <section id="page-about" class="page-view hidden"></section>
+
+  <!-- ==================== PAGE: CUSTOMER PANEL (پنل مشتریان) ==================== -->
+  <section id="page-panel" class="page-view hidden py-10 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6"></section>
+
+  <!-- ==================== PAGE: SINGLE PRODUCT (صفحه تکی محصول) ==================== -->
+  <section id="page-product" class="page-view hidden py-8 lg:py-12 max-w-7xl mx-auto px-4 sm:px-6"></section>
+
+  <!-- ==================== PAGE: BLOG (مجله فنی و مقالات) ==================== -->
+  <section id="page-blog" class="page-view hidden py-10 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6"></section>
+
+  <!-- ==================== PAGE: SINGLE ARTICLE (صفحه تکی مقاله) ==================== -->
+  <section id="page-article" class="page-view hidden py-8 lg:py-12 max-w-7xl mx-auto px-4 sm:px-6"></section>
+
+  <!-- Corporate Footer -->
+  <footer class="bg-slate-950 text-slate-300 pt-14 pb-8 border-t-4 border-isaco-green">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+      <div class="md:col-span-2 space-y-3">
+        <img src="./assets/asco-logo-light.png" alt="ASCO" class="h-10 w-auto object-contain" />
+        <div class="text-lg font-black text-white">گروه صنعتی آسکو — سیستم‌های خنک‌کننده</div>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+          تولیدکننده تخصصی رادیاتور آلومینیومی و مسی-برنجی، کندانسور، اواپراتور، اینترکولر و رادیاتور بخاری برای خودروهای سواری، سنگین و کشاورزی.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-3">دسترسی سریع</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><button data-nav-page="home" class="hover:text-emerald-400 transition cursor-pointer">صفحه اصلی و مونتاژ سه‌بعدی</button></li>
+          <li><button data-nav-page="shop" class="hover:text-emerald-400 transition cursor-pointer">فروشگاه قطعات یدکی</button></li>
+          <li><button data-nav-page="blog" class="hover:text-emerald-400 transition cursor-pointer">مجله فنی و مقالات</button></li>
+          <li><button data-nav-page="about" class="hover:text-emerald-400 transition cursor-pointer">درباره ما و استانداردها</button></li>
+          <li><button data-nav-page="panel" class="hover:text-emerald-400 transition cursor-pointer">پنل مشتریان و گاراژ من</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-3">پشتیبانی مشتریان</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>تلفن گویا: ۰۲۱-۴۸۰۰۳</li>
+          <li>ایمیل: info@Armco-VEC.com</li>
+          <li class="text-emerald-400 font-semibold">دفتر مرکزی: تهران، پونک، برج رونیکا پالاس</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© ۱۴۰۵ گروه صنعتی آسکو (ASCO) — تمامی حقوق محفوظ است.</span>
+      <span>طراحی‌شده با Tailwind CSS و Three.js</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" class="fixed top-0 left-0 z-50 h-full w-full max-w-md bg-white shadow-2xl -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 bg-isaco-blue text-white space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">سبد خرید شما</h3>
+          <p id="cart-shipping-msg" class="text-xs text-emerald-300 mt-0.5">ارسال رایگان برای خریدهای بالای ۳ میلیون تومان</p>
+        </div>
+        <button id="close-cart-btn" class="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+        <div id="cart-shipping-bar" class="h-full w-0 bg-emerald-400 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div id="cart-footer" class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-600">جمع کل قابل پرداخت:</span>
+        <span id="cart-total" class="text-lg font-black text-isaco-blue tabular-nums">۰ تومان</span>
+      </div>
+      <button id="checkout-btn" class="w-full py-3.5 rounded-xl bg-isaco-green hover:bg-isaco-green-dark text-white font-bold text-sm transition cursor-pointer shadow-md">
+        تایید و ثبت نهایی سفارش
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Product Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="product-modal-body" class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl"></div>
+  </div>
+
+  <!-- Login / Register Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button id="close-auth-modal" class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">✕</button>
+
+      <div class="text-center mb-5">
+        <img src="./assets/asco-logo.png" alt="ASCO" class="h-11 w-auto mx-auto object-contain mb-2.5" />
+        <h3 class="text-xl font-black text-slate-900">حساب کاربری آسکو استور</h3>
+        <p class="text-xs text-slate-500 mt-1">برای دسترسی به پنل مشتریان، گاراژ من و پیگیری سفارش وارد شوید</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 mb-5">
+        <button id="auth-tab-login" class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-isaco-blue shadow-xs cursor-pointer transition">ورود به حساب</button>
+        <button id="auth-tab-register" class="py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 cursor-pointer transition">ثبت‌نام کاربر جدید</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">شماره موبایل یا ایمیل</label>
+          <input id="login-phone" type="text" dir="ltr" value="09123456789" placeholder="09123456789" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-isaco-blue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">رمز عبور</label>
+          <input id="login-password" type="password" dir="ltr" value="123456" placeholder="••••••" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-isaco-blue" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-isaco-blue hover:bg-isaco-green text-white font-bold text-sm transition cursor-pointer shadow-md">
+          ورود به پنل مشتریان
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">نام و نام خانوادگی</label>
+          <input id="reg-name" type="text" placeholder="مثلاً علی رضایی" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-isaco-blue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">شماره موبایل</label>
+          <input id="reg-phone" type="text" dir="ltr" placeholder="09120000000" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-isaco-blue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">رمز عبور</label>
+          <input id="reg-password" type="password" dir="ltr" placeholder="حداقل ۶ کاراکتر" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-isaco-blue" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-isaco-green hover:bg-isaco-green-dark text-white font-bold text-sm transition cursor-pointer shadow-md">
+          تکمیل ثبت‌نام و ورود
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-emerald-500/40 flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-text" class="text-sm font-semibold"></span>
+  </div>
+
+  <script src="./dist/app.js"></script>
+</body>
+</html>
