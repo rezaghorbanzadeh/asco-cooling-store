@@ -74,14 +74,14 @@ function createArmcoTankBadgeTexture() {
   c.width = 512;
   c.height = 96;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#008f5a';
+  ctx.fillStyle = '#071225';
   ctx.fillRect(0, 0, 512, 96);
 
-  ctx.strokeStyle = '#6ee7b7';
+  ctx.strokeStyle = '#e5b85c';
   ctx.lineWidth = 4;
   ctx.strokeRect(4, 4, 504, 88);
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#e5b85c';
   ctx.font = 'bold 38px sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -225,11 +225,11 @@ export function initAssemblyScene({ canvas, onProgressChange }) {
   keyLight.position.set(6, 10, 8);
   scene.add(keyLight);
 
-  const blueRimLight = new THREE.DirectionalLight(0x2563eb, 2.1);
+  const blueRimLight = new THREE.DirectionalLight(0x38bdf8, 2.0);
   blueRimLight.position.set(-7, 4, -6);
   scene.add(blueRimLight);
 
-  const greenFillLight = new THREE.PointLight(0x10b981, 2.4, 22);
+  const greenFillLight = new THREE.PointLight(0xe5b85c, 2.8, 22);
   greenFillLight.position.set(4.5, -2.5, 4.5);
   scene.add(greenFillLight);
 
@@ -292,14 +292,14 @@ export function initAssemblyScene({ canvas, onProgressChange }) {
     roughness: 0.5,
   });
   const matCorporateBlue = new THREE.MeshStandardMaterial({
-    color: 0x0a3d91,
-    metalness: 0.58,
-    roughness: 0.26,
+    color: 0x162844,
+    metalness: 0.72,
+    roughness: 0.28,
   });
   const matCorporateGreen = new THREE.MeshStandardMaterial({
-    color: 0x008f5a,
-    metalness: 0.52,
-    roughness: 0.28,
+    color: 0xe5b85c,
+    metalness: 0.85,
+    roughness: 0.24,
   });
   const matBrass = new THREE.MeshStandardMaterial({
     color: 0xd97706,
@@ -315,7 +315,7 @@ export function initAssemblyScene({ canvas, onProgressChange }) {
   // Floor Hologram Rings
   const ring1 = new THREE.Mesh(
     new THREE.RingGeometry(2.35, 2.41, 72),
-    new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
+    new THREE.MeshBasicMaterial({ color: 0xe5b85c, side: THREE.DoubleSide, transparent: true, opacity: 0.42 })
   );
   ring1.rotation.x = -Math.PI / 2;
   ring1.position.y = -1.78;
@@ -323,7 +323,7 @@ export function initAssemblyScene({ canvas, onProgressChange }) {
 
   const ring2 = new THREE.Mesh(
     new THREE.RingGeometry(2.9, 2.94, 72),
-    new THREE.MeshBasicMaterial({ color: 0x1e5bb8, side: THREE.DoubleSide, transparent: true, opacity: 0.3 })
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.28 })
   );
   ring2.rotation.x = -Math.PI / 2;
   ring2.position.y = -1.79;
@@ -569,11 +569,11 @@ export function initAssemblyScene({ canvas, onProgressChange }) {
   // 7. REAL ASCO PRODUCT PHOTO FLOATING CALLOUTS
   // ==========================================================
   const calloutSpecs = [
-    { key: 'core', target: coreGroup, imageUrl: './assets/products/armco/armco-18.jpg', title: 'رادیاتور آب ۲۰۶', code: 'ASC-AL-118', strokeColor: '#10b981', posX: 0.02, posY: 0.44 },
+    { key: 'core', target: coreGroup, imageUrl: './assets/products/armco/armco-18.jpg', title: 'رادیاتور آب ۲۰۶', code: 'ASC-AL-118', strokeColor: '#e5b85c', posX: 0.02, posY: 0.44 },
     { key: 'condenser', target: condenserGroup, imageUrl: './assets/products/armco/armco-34.jpg', title: 'کندانسور ۲۰۶', code: 'ASC-CN-134', strokeColor: '#38bdf8', posX: 0.98, posY: 0.40 },
-    { key: 'fan', target: fanGroup, imageUrl: './assets/products/armco/armco-1.jpg', title: 'مجموعه فن رادیاتور', code: 'ASC-AL-101', strokeColor: '#10b981', posX: 0.16, posY: 0.06 },
+    { key: 'fan', target: fanGroup, imageUrl: './assets/products/armco/armco-1.jpg', title: 'مجموعه فن رادیاتور', code: 'ASC-AL-101', strokeColor: '#e5b85c', posX: 0.16, posY: 0.06 },
     { key: 'tanks', target: tanksGroup, imageUrl: './assets/products/armco/armco-30.jpg', title: 'رادیاتور مسی-برنجی', code: 'ASC-CB-130', strokeColor: '#38bdf8', posX: 0.80, posY: 0.06 },
-    { key: 'intercooler', target: intercoolerGroup, imageUrl: './assets/products/armco/armco-39.jpg', title: 'اینترکولر دنا', code: 'ASC-IC-139', strokeColor: '#10b981', posX: 0.18, posY: 0.94 },
+    { key: 'intercooler', target: intercoolerGroup, imageUrl: './assets/products/armco/armco-39.jpg', title: 'اینترکولر دنا', code: 'ASC-IC-139', strokeColor: '#e5b85c', posX: 0.18, posY: 0.94 },
     { key: 'heater', target: heaterGroup, imageUrl: './assets/products/armco/armco-45.jpg', title: 'رادیاتور بخاری ۴۰۵', code: 'ASC-HT-145', strokeColor: '#38bdf8', posX: 0.82, posY: 0.92 },
   ];
 
