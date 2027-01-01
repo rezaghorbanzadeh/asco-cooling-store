@@ -169,45 +169,11 @@
           </div>
         </div>
 
-        <!-- Luxury Right/Left Visual Showcase Card (inspired by Mockup #2 & #8) -->
-        <div class="lg:col-span-5">
-          <div class="asco-glass-panel rounded-3xl p-6 sm:p-7 relative overflow-hidden">
-            <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-[#e5b85c]/15 blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
-
-            <div class="relative z-10 space-y-5">
-              <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
-                  <div class="text-[11px] font-bold text-[#e5b85c] tracking-wide">ASCO THERMAL SYSTEMS</div>
-                  <div class="text-lg font-black text-white mt-0.5">بیش از نیم قرن تجربه</div>
-                </div>
-                <div class="w-11 h-11 rounded-2xl bg-[#e5b85c]/15 border border-[#e5b85c]/35 flex items-center justify-center text-[#e5b85c]">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Key Metrics Row -->
-              <div class="grid grid-cols-2 gap-3 pt-1">
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-2xl font-black text-[#e5b85c] tabular-nums">۴۶+</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">مدل محصول فعال</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-2xl font-black text-white tabular-nums">۱۰۰٪</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">تست نشتی و اصالت</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-xl font-black text-white">۲۴ ساعته</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">ارسال اکسپرس سفارش</div>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-2xl font-black text-[#e5b85c] tabular-nums">۷۰۰+</div>
-                  <div class="text-[11px] text-slate-300 mt-0.5">نمایندگی و همکار</div>
-                </div>
-              </div>
-            </div>
+        <!-- Animated 3D Networked Globe (Three.js — zero extra image weight!) -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="relative w-full h-[320px] sm:h-[400px] lg:h-[440px]">
+            <div class="absolute inset-8 rounded-full bg-[#e5b85c]/10 blur-3xl pointer-events-none"></div>
+            <canvas id="asco-hero-globe" class="w-full h-full block"></canvas>
           </div>
         </div>
       </div>
