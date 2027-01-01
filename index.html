@@ -8,15 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./dist/output.css" />
-  <script>
-    (function () {
-      try {
-        if (localStorage.getItem('asco_theme') === 'light') {
-          document.documentElement.classList.add('theme-light');
-        }
-      } catch (e) {}
-    })();
-  </script>
 </head>
 <body class="bg-[#040914] text-slate-100 antialiased selection:bg-[#e5b85c] selection:text-[#040914]">
 
@@ -54,23 +45,8 @@
         </svg>
       </div>
 
-      <!-- Profile Pill, Theme Toggle & Cart Pill -->
+      <!-- Profile Pill & Cart Pill -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button
-          id="theme-toggle-btn"
-          type="button"
-          title="تغییر تم روشن / تاریک"
-          aria-label="تغییر تم روشن / تاریک"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 hover:bg-[#e5b85c]/20 border border-[#e5b85c]/45 text-[#f0cb7a] flex items-center justify-center transition cursor-pointer shrink-0"
-        >
-          <svg id="theme-icon-sun" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>
-          <svg id="theme-icon-moon" class="w-4 h-4 sm:w-[18px] sm:h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
-          </svg>
-        </button>
-
         <button
           id="header-auth-btn"
           class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-transparent hover:bg-[#e5b85c]/15 text-[#f0cb7a] border border-[#e5b85c]/55 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
@@ -118,48 +94,52 @@
   <!-- ==================== PAGE: HOME ==================== -->
   <main id="page-home" class="page-view">
 
-  <!-- Cinematic Full-Bleed Hero Section (ASCO Mockup Layout with Animated Car & Globe) -->
-  <section class="relative overflow-hidden asco-hero-bg pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-white/10">
-    <!-- Animated Car-driving-toward-Globe Background Layer (hidden automatically in Light Mode) -->
-    <div class="asco-hero-media absolute inset-0 pointer-events-none overflow-hidden z-0">
+  <!-- Cinematic Full-Bleed Hero Section (Responsive Dark & Light Mode) -->
+  <section class="relative overflow-hidden asco-hero-bg pt-12 pb-12 lg:pt-20 lg:pb-16 border-b border-white/10">
+    <!-- Full-bleed desktop Dark Mode backdrop (clear radiant globe & car!) -->
+    <div class="asco-hero-bg-desktop hidden lg:block absolute inset-0 pointer-events-none overflow-hidden z-0">
       <img
         src="./assets/hero-car-globe.jpg"
         alt="ASCO automotive network"
-        class="asco-hero-drive-img w-full h-full object-cover object-[28%_58%] lg:object-[18%_60%] opacity-90"
+        class="asco-hero-drive-img w-full h-full object-cover object-[24%_48%] opacity-100 brightness-115 contrast-105 saturate-110"
       />
-      <!-- Subtle animated light streak sweeping across horizon -->
       <div class="asco-light-streak"></div>
-      <!-- Seamless midnight gradient vignette for razor-sharp RTL text contrast -->
-      <div class="absolute inset-0 bg-gradient-to-l from-[#030711] via-[#040914]/75 to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#040914] via-transparent to-[#040914]/55"></div>
+      <div class="asco-light-streak delay-2"></div>
+      <!-- Pulsing network beacons over Eurasia / Gulf / Europe -->
+      <span class="asco-beacon-ring" style="left: 56%; top: 38%;"></span>
+      <span class="asco-beacon-ring b2" style="left: 47%; top: 32%;"></span>
+      <span class="asco-beacon-ring b3" style="left: 64%; top: 34%;"></span>
+      <!-- Targeted readability scrim ONLY behind right-side Persian text; leaves planet & car crystal clear -->
+      <div class="absolute inset-0" style="background: linear-gradient(270deg, rgba(7, 17, 34, 0.86) 0%, rgba(7, 17, 34, 0.42) 38%, rgba(7, 17, 34, 0.04) 68%, transparent 100%);"></div>
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7, 17, 34, 0.92) 0%, rgba(7, 17, 34, 0.12) 18%, transparent 45%);"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[380px] lg:min-h-[440px]">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Hero Typography Column -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-[#e5b85c]/35 backdrop-blur-md text-xs font-bold text-[#f0cb7a]">
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+          <div class="asco-hero-badge inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-[#e5b85c]/35 backdrop-blur-md text-xs font-bold text-[#f0cb7a]">
             <span class="w-2 h-2 rounded-full bg-[#e5b85c] animate-pulse"></span>
             <span dir="ltr" class="tracking-wider font-mono text-[11px]">ASCO | Automotive Cooling Ecosystem</span>
           </div>
 
-          <h1 class="text-4xl sm:text-6xl font-black text-white leading-[1.18] tracking-tight">
+          <h1 class="asco-hero-title text-3xl sm:text-5xl xl:text-6xl font-black text-white leading-[1.2] tracking-tight">
             از قطعات اصلی تا
             <span class="block text-transparent bg-clip-text bg-gradient-to-l from-[#f5d896] via-[#e5b85c] to-[#c9953b] mt-1">
               اکوسیستم هوشمند خنک‌کاری
             </span>
           </h1>
 
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p class="asco-hero-subtitle text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
             گروه صنعتی آسکو؛ پیونددهنده مهندسی، کیفیت و شبکه تأمین قطعات خنک‌کننده خودرو. عرضه مستقیم رادیاتور آلومینیومی و مسی-برنجی، کندانسور، اواپراتور، اینترکولر و رادیاتور بخاری با استاندارد OEM.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#catalog-section" class="px-8 py-3.5 rounded-full asco-gold-pill font-black text-sm inline-flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#catalog-section" class="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full asco-gold-pill font-black text-xs sm:text-sm inline-flex items-center gap-2">
               <span>مشاهده محصولات</span>
               <span>←</span>
             </a>
-            <a href="#assembly-stage" class="px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#e5b85c]/50 text-[#f0cb7a] font-bold text-sm transition inline-flex items-center gap-2">
+            <a href="#assembly-stage" class="asco-hero-secondary-btn px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#e5b85c]/50 text-[#f0cb7a] font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
               <span>رادیاتور سه‌بعدی تعاملی</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
@@ -168,18 +148,32 @@
           </div>
 
           <!-- Quick Vehicle Filter Pills -->
-          <div class="pt-3 flex flex-wrap items-center gap-2">
+          <div class="pt-2 flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold text-slate-400 ml-1">انتخاب سریع خودرو:</span>
-            <button data-hero-vehicle="peugeot-206" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">پژو ۲۰۶ و ۲۰۷</button>
-            <button data-hero-vehicle="pars-405" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">پژو ۴۰۵ و پارس</button>
-            <button data-hero-vehicle="ef7-dena" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">سمند EF7 و دنا</button>
-            <button data-hero-vehicle="saipa" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">پراید و تیبا</button>
-            <button data-hero-vehicle="heavy" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">سنگین و کشاورزی</button>
+            <button data-hero-vehicle="peugeot-206" class="asco-hero-chip px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">پژو ۲۰۶ و ۲۰۷</button>
+            <button data-hero-vehicle="pars-405" class="asco-hero-chip px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">پژو ۴۰۵ و پارس</button>
+            <button data-hero-vehicle="ef7-dena" class="asco-hero-chip px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">سمند EF7 و دنا</button>
+            <button data-hero-vehicle="saipa" class="asco-hero-chip px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">پراید و تیبا</button>
+            <button data-hero-vehicle="heavy" class="asco-hero-chip px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 hover:border-[#e5b85c] hover:text-[#f0cb7a] text-xs font-semibold text-slate-200 transition cursor-pointer">سنگین و کشاورزی</button>
           </div>
         </div>
 
-        <!-- Open breathing room showcasing the animated car & globe hero background -->
-        <div class="lg:col-span-5 h-44 sm:h-64 lg:h-[360px] pointer-events-none"></div>
+        <!-- Mobile/Tablet Responsive Animated Car-and-Globe Visual Card -->
+        <div class="lg:col-span-6 lg:hidden">
+          <div class="relative rounded-3xl overflow-hidden aspect-video bg-[#071122] border border-[#e5b85c]/30 shadow-2xl">
+            <img
+              src="./assets/hero-car-globe.jpg"
+              alt="ASCO car driving toward connected globe"
+              class="asco-hero-drive-img w-full h-full object-cover object-center"
+            />
+            <div class="asco-light-streak"></div>
+            <div class="asco-light-streak delay-2"></div>
+            <span class="asco-beacon-ring" style="left: 56%; top: 36%;"></span>
+            <span class="asco-beacon-ring b2" style="left: 69%; top: 28%;"></span>
+            <span class="asco-beacon-ring b3" style="left: 47%; top: 41%;"></span>
+            <div class="asco-globe-glow absolute -top-10 -left-10 w-44 h-44 rounded-full bg-[#e5b85c]/15 blur-2xl pointer-events-none"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Integrated 5-Column Glassmorphic Feature Bar (Exact Mockup #2 & #8 Style) -->
@@ -863,37 +857,5 @@
   </div>
 
   <script src="./dist/app.js"></script>
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById('theme-toggle-btn');
-      const sun = document.getElementById('theme-icon-sun');
-      const moon = document.getElementById('theme-icon-moon');
-      const logo = document.getElementById('header-brand-logo');
-
-      function syncThemeUI() {
-        const isLight = root.classList.contains('theme-light');
-        if (sun && moon) {
-          sun.classList.toggle('hidden', isLight);
-          moon.classList.toggle('hidden', !isLight);
-        }
-        if (logo) {
-          logo.src = isLight ? './assets/asco-logo.png' : './assets/asco-logo-light.png';
-        }
-        if (btn) {
-          btn.title = isLight ? 'تغییر به تم دارک' : 'تغییر به تم لایت';
-        }
-      }
-
-      syncThemeUI();
-      btn?.addEventListener('click', () => {
-        const isLight = root.classList.toggle('theme-light');
-        try {
-          localStorage.setItem('asco_theme', isLight ? 'light' : 'dark');
-        } catch (e) {}
-        syncThemeUI();
-      });
-    })();
-  </script>
 </body>
 </html>

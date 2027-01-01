@@ -28,7 +28,7 @@
 
   html,
   body {
-    background-color: #040914;
+    background-color: #071122;
     color: #e2e8f0;
     overflow-x: clip;
   }
@@ -70,17 +70,17 @@
 
 /* Automatic cohesive dark-luxury mapping for shared light utilities inside JS-rendered pages */
 body .bg-white {
-  background-color: #0a1426;
+  background-color: #0d1b33;
 }
 body .bg-white\/95 {
-  background-color: rgba(6, 13, 28, 0.88);
+  background-color: rgba(10, 22, 42, 0.9);
 }
 body .bg-slate-50,
 body .bg-slate-50\/90 {
-  background-color: #060e1d;
+  background-color: #0a1629;
 }
 body .bg-slate-100 {
-  background-color: #0f1e36;
+  background-color: #122440;
 }
 body .bg-blue-50,
 body .bg-blue-50\/70 {
@@ -199,12 +199,12 @@ body textarea::placeholder {
 
 /* Cinematic ASCO mockup-inspired glass surfaces & glowing arcs */
 .asco-hero-bg {
-  background-color: #030711;
+  background-color: #071122;
   background-image:
-    radial-gradient(ellipse 65% 55% at 22% 45%, rgba(56, 189, 248, 0.16), transparent 62%),
-    radial-gradient(ellipse 50% 45% at 78% 28%, rgba(229, 184, 92, 0.14), transparent 58%),
-    radial-gradient(ellipse 75% 40% at 50% 100%, rgba(229, 184, 92, 0.11), transparent 65%),
-    linear-gradient(to bottom, rgba(4, 9, 20, 0.72), #040914);
+    radial-gradient(ellipse 65% 55% at 22% 45%, rgba(56, 189, 248, 0.2), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 78% 28%, rgba(229, 184, 92, 0.16), transparent 58%),
+    radial-gradient(ellipse 75% 40% at 50% 100%, rgba(229, 184, 92, 0.12), transparent 65%),
+    linear-gradient(to bottom, #071122, #09162b);
 }
 
 .asco-glass-panel {
@@ -235,35 +235,60 @@ body textarea::placeholder {
   pointer-events: none;
 }
 
-/* Cinematic lightweight motion for the Car -> Globe hero backdrop */
+/* Cinematic lightweight animations for the Car -> Globe hero visual */
 @keyframes ascoHeroDrive {
   0% {
-    transform: scale(1.0) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0%, 0%, 0);
   }
   50% {
-    transform: scale(1.065) translate3d(-0.8%, -0.4%, 0);
+    transform: scale(1.11) translate3d(-2.2%, -1.2%, 0);
   }
   100% {
-    transform: scale(1.0) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0%, 0%, 0);
   }
 }
 
-@keyframes ascoStreakPulse {
+@keyframes ascoRoadFlow {
   0% {
-    transform: translateX(-35%) skewX(-18deg);
+    transform: translate3d(-60%, 0, 0) skewX(-24deg);
     opacity: 0;
   }
-  40% {
-    opacity: 0.45;
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.6;
   }
   100% {
-    transform: translateX(135%) skewX(-18deg);
+    transform: translate3d(160%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ascoGlowPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes ascoBeacon {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.8);
     opacity: 0;
   }
 }
 
 .asco-hero-drive-img {
-  animation: ascoHeroDrive 18s ease-in-out infinite;
+  animation: ascoHeroDrive 10s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -271,336 +296,38 @@ body textarea::placeholder {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 28%;
-  background: linear-gradient(90deg, transparent, rgba(229, 184, 92, 0.18), rgba(56, 189, 248, 0.12), transparent);
-  animation: ascoStreakPulse 7.5s ease-in-out infinite;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, rgba(229, 184, 92, 0.28), rgba(56, 189, 248, 0.18), transparent);
+  animation: ascoRoadFlow 4.2s linear infinite;
   pointer-events: none;
 }
 
-html.theme-light .asco-hero-media {
-  display: none !important;
+.asco-light-streak.delay-2 {
+  width: 14%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.32), transparent);
+  animation: ascoRoadFlow 5.6s linear infinite;
+  animation-delay: 1.9s;
 }
 
-.asco-gold-pill {
-  background: linear-gradient(90deg, #c9953b, #e5b85c 45%, #f5d896);
-  color: #040914;
-  box-shadow: 0 10px 28px -8px rgba(229, 184, 92, 0.55);
-  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-}
-.asco-gold-pill:hover {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 32px -8px rgba(229, 184, 92, 0.7);
+.asco-globe-glow {
+  animation: ascoGlowPulse 4.5s ease-in-out infinite;
 }
 
-/* ==========================================================
-   LIGHT MODE OVERRIDES (html.theme-light)
-   Restores the crisp previous light corporate palette
-   ========================================================== */
-html.theme-light {
-  color-scheme: light;
+.asco-beacon-ring {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid #e5b85c;
+  animation: ascoBeacon 2.4s ease-out infinite;
+  pointer-events: none;
 }
-html.theme-light body {
-  background-color: #f4f7fb;
-  color: #0f172a;
+.asco-beacon-ring.b2 {
+  border-color: #38bdf8;
+  animation-delay: 0.8s;
 }
-
-/* Reset dark-mode utility remaps back to light */
-html.theme-light body .bg-white {
-  background-color: #ffffff;
-}
-html.theme-light body .bg-white\/95 {
-  background-color: rgba(255, 255, 255, 0.95);
-}
-html.theme-light body .bg-slate-50,
-html.theme-light body .bg-slate-50\/90 {
-  background-color: #f8fafc;
-}
-html.theme-light body .bg-slate-100 {
-  background-color: #f1f5f9;
-}
-html.theme-light body .bg-blue-50,
-html.theme-light body .bg-blue-50\/70 {
-  background-color: #eff6ff;
-}
-html.theme-light body .bg-emerald-50 {
-  background-color: #ecfdf5;
-}
-html.theme-light body .bg-amber-50 {
-  background-color: #fffbeb;
-}
-html.theme-light body .text-slate-900,
-html.theme-light body .text-slate-800 {
-  color: #0f172a;
-}
-html.theme-light body .text-slate-700,
-html.theme-light body .text-slate-600 {
-  color: #334155;
-}
-html.theme-light body .text-slate-500 {
-  color: #64748b;
-}
-html.theme-light body .text-slate-400 {
-  color: #94a3b8;
-}
-html.theme-light body .border-slate-200,
-html.theme-light body .border-slate-200\/80,
-html.theme-light body .border-slate-200\/90,
-html.theme-light body .border-slate-200\/70,
-html.theme-light body .border-slate-100 {
-  border-color: #e2e8f0;
-}
-html.theme-light body .border-blue-100 {
-  border-color: #dbeafe;
-}
-html.theme-light body .text-isaco-blue {
-  color: #0a3d91;
-}
-html.theme-light body .text-isaco-green {
-  color: #008f5a;
-}
-html.theme-light body .bg-isaco-blue {
-  background-image: none;
-  background-color: #0a3d91;
-  color: #ffffff;
-}
-html.theme-light body .bg-isaco-green {
-  background-image: none;
-  background-color: #008f5a;
-  color: #ffffff;
-}
-html.theme-light body .bg-emerald-400,
-html.theme-light body .bg-emerald-500 {
-  background-color: #10b981;
-  color: #020617;
-}
-html.theme-light body .hover\:bg-slate-100:hover,
-html.theme-light body .hover\:bg-slate-200:hover {
-  background-color: #f1f5f9;
-}
-html.theme-light body .hover\:bg-emerald-50:hover,
-html.theme-light body .hover\:bg-blue-50\/70:hover,
-html.theme-light body .hover\:bg-blue-50:hover {
-  background-color: #eff6ff;
-}
-html.theme-light body input,
-html.theme-light body select,
-html.theme-light body textarea {
-  color: #0f172a;
+.asco-beacon-ring.b3 {
+  border-color: #f5d896;
+  animation-delay: 1.6s;
 }
 
-/* Header in Light Mode */
-html.theme-light header {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  border-bottom-color: #e2e8f0 !important;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important;
-}
-html.theme-light header nav button,
-html.theme-light header nav a {
-  color: #334155 !important;
-}
-html.theme-light header nav button:hover,
-html.theme-light header nav a:hover {
-  color: #0a3d91 !important;
-  background-color: #eff6ff !important;
-}
-html.theme-light #header-auth-btn {
-  color: #0a3d91 !important;
-  border-color: #cbd5e1 !important;
-  background-color: #f8fafc !important;
-}
-html.theme-light #theme-toggle-btn {
-  color: #0a3d91 !important;
-  border-color: #cbd5e1 !important;
-  background-color: #f1f5f9 !important;
-}
-html.theme-light #theme-toggle-btn:hover {
-  background-color: #eff6ff !important;
-  border-color: #0a3d91 !important;
-}
-html.theme-light #global-search-input,
-html.theme-light #mobile-search-input {
-  background-color: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-html.theme-light .nav-link.is-nav-active {
-  background: #0a3d91 !important;
-  color: #ffffff !important;
-  border-color: #0a3d91 !important;
-  box-shadow: 0 2px 8px rgba(10, 61, 145, 0.25);
-}
-
-/* Hero & Glass Panels in Light Mode */
-html.theme-light .asco-hero-bg {
-  background-color: #f4f7fb;
-  background-image:
-    radial-gradient(ellipse 65% 55% at 22% 40%, rgba(10, 61, 145, 0.09), transparent 62%),
-    radial-gradient(ellipse 50% 45% at 80% 30%, rgba(0, 143, 90, 0.08), transparent 58%),
-    linear-gradient(to right, rgba(10, 61, 145, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 61, 145, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
-  border-bottom-color: #e2e8f0 !important;
-}
-html.theme-light .asco-orbit-ring {
-  border-color: rgba(10, 61, 145, 0.14) !important;
-  box-shadow: none;
-}
-html.theme-light .asco-hero-bg h1 {
-  color: #0f172a;
-}
-html.theme-light .asco-hero-bg h1 span {
-  background-image: linear-gradient(to left, #0a3d91, #008f5a);
-}
-html.theme-light .asco-hero-bg p {
-  color: #475569;
-}
-html.theme-light .asco-glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96));
-  border-color: #dbeafe;
-  box-shadow: 0 18px 40px -18px rgba(10, 61, 145, 0.18);
-}
-html.theme-light .asco-glass-panel .text-white {
-  color: #0f172a;
-}
-html.theme-light .asco-glass-panel .text-slate-300,
-html.theme-light .asco-glass-panel .text-slate-400 {
-  color: #475569;
-}
-html.theme-light .asco-glass-panel .bg-white\/5 {
-  background-color: #f1f5f9;
-  border-color: #e2e8f0;
-}
-html.theme-light .asco-glass-panel .text-\[\#e5b85c\] {
-  color: #0a3d91;
-}
-html.theme-light .asco-glass-panel .lg\:divide-white\/10 > :not(:first-child) {
-  border-color: #e2e8f0;
-}
-html.theme-light .asco-bento-card {
-  background: linear-gradient(145deg, #ffffff, #f8fafc);
-  border-color: #e2e8f0;
-  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.1);
-}
-html.theme-light .asco-bento-card:hover {
-  border-color: #0a3d91;
-}
-html.theme-light .asco-bento-card .text-white {
-  color: #0f172a;
-}
-html.theme-light .asco-bento-card .text-slate-300 {
-  color: #475569;
-}
-html.theme-light .asco-bento-card .text-\[\#e5b85c\] {
-  color: #008f5a;
-}
-html.theme-light .asco-gold-pill {
-  background: linear-gradient(to left, #0a3d91, #008f5a);
-  color: #ffffff;
-  box-shadow: 0 8px 20px -6px rgba(10, 61, 145, 0.35);
-}
-html.theme-light header #cart-count-badge {
-  background-color: #ffffff;
-  color: #0a3d91;
-}
-html.theme-light header .lg\:hidden {
-  background-color: #f8fafc !important;
-  border-top-color: #e2e8f0 !important;
-}
-html.theme-light header .lg\:hidden button {
-  background-color: #ffffff;
-  border-color: #e2e8f0;
-  color: #334155;
-}
-html.theme-light .asco-hero-bg button[data-hero-vehicle] {
-  background-color: #ffffff;
-  border-color: #cbd5e1;
-  color: #1e293b;
-}
-html.theme-light .asco-hero-bg button[data-hero-vehicle]:hover {
-  border-color: #0a3d91;
-  color: #0a3d91;
-}
-html.theme-light .asco-hero-bg .text-slate-400 {
-  color: #475569;
-}
-html.theme-light .asco-hero-bg .bg-white\/5.border-\[\#e5b85c\]\/35 {
-  background-color: #ffffff;
-  border-color: #008f5a;
-  color: #008f5a;
-}
-html.theme-light .asco-hero-bg .bg-white\/5.border-\[\#e5b85c\]\/50 {
-  background-color: #ffffff;
-  border-color: #008f5a;
-  color: #008f5a;
-}
-html.theme-light .text-emerald-300 {
-  color: #6ee7b7 !important;
-}
-html.theme-light .text-emerald-400 {
-  color: #34d399 !important;
-}
-html.theme-light .text-amber-700 {
-  color: #b45309 !important;
-}
-html.theme-light .img-frame-clean {
-  background-color: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
-}
-html.theme-light #header-brand-logo + div .text-\[\#e5b85c\] {
-  color: #008f5a !important;
-}
-html.theme-light header svg.text-\[\#e5b85c\] {
-  color: #64748b !important;
-}
-html.theme-light .asco-hero-bg .bg-\[\#e5b85c\] {
-  background-color: #008f5a !important;
-}
-html.theme-light .asco-glass-panel .border-\[\#e5b85c\]\/35,
-html.theme-light .asco-glass-panel .border-\[\#e5b85c\]\/30 {
-  border-color: #bfdbfe !important;
-  background-color: #eff6ff !important;
-}
-html.theme-light .asco-bento-card button[data-nav-page="about"] {
-  background-color: #ffffff !important;
-  border-color: #008f5a !important;
-  color: #008f5a !important;
-}
-html.theme-light .asco-bento-card button[data-nav-page="about"]:hover {
-  background-color: #008f5a !important;
-  color: #ffffff !important;
-}
-/* Restore original vibrant blue & emerald promo banners in Light Mode */
-html.theme-light div.bg-gradient-to-l.from-\[\#0a1426\] {
-  background-image: linear-gradient(to left, #062761, #0a3d91, #1d4ed8) !important;
-  border-color: transparent !important;
-}
-html.theme-light div.bg-gradient-to-l.from-\[\#071122\] {
-  background-image: linear-gradient(to left, #0f172a, #006b43, #008f5a) !important;
-  border-color: transparent !important;
-}
-html.theme-light #verify-section {
-  background: linear-gradient(to left, #062761, #0a3d91, #006b43) !important;
-  border-color: transparent !important;
-}
-html.theme-light footer {
-  background-color: #020617 !important;
-  border-top: 4px solid #008f5a !important;
-}
-html.theme-light footer .text-\[\#e5b85c\]\/80 {
-  color: #6ee7b7 !important;
-}
-html.theme-light .stage-card.is-active {
-  border-color: #008f5a !important;
-  background: linear-gradient(135deg, rgba(10, 61, 145, 0.2), rgba(0, 143, 90, 0.22)) !important;
-  box-shadow: 0 12px 30px -10px rgba(0, 143, 90, 0.25) !important;
-}
-html.theme-light ::-webkit-scrollbar-track {
-  background: #e2e8f0;
-}
-html.theme-light ::-webkit-scrollbar-thumb {
-  background: #0a3d91;
-}
-html.theme-light ::-webkit-scrollbar-thumb:hover {
-  background: #008f5a;
-}
