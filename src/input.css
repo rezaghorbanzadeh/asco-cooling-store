@@ -235,6 +235,52 @@ body textarea::placeholder {
   pointer-events: none;
 }
 
+/* Cinematic lightweight motion for the Car -> Globe hero backdrop */
+@keyframes ascoHeroDrive {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-0.8%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ascoStreakPulse {
+  0% {
+    transform: translateX(-35%) skewX(-18deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(135%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.asco-hero-drive-img {
+  animation: ascoHeroDrive 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.asco-light-streak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(229, 184, 92, 0.18), rgba(56, 189, 248, 0.12), transparent);
+  animation: ascoStreakPulse 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+html.theme-light .asco-hero-media {
+  display: none !important;
+}
+
 .asco-gold-pill {
   background: linear-gradient(90deg, #c9953b, #e5b85c 45%, #f5d896);
   color: #040914;

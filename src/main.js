@@ -1,5 +1,4 @@
 import { initAssemblyScene } from './scene.js';
-import { initHeroGlobe } from './heroGlobe.js';
 import { VEHICLES, CATEGORIES, PRODUCTS, CUSTOMER_PROFILE, CUSTOMER_GARAGE, CUSTOMER_ORDERS, INITIAL_PRODUCT_REVIEWS, ARTICLES, INITIAL_ARTICLE_REVIEWS } from './data.js';
 import { getRealisticPartSvg } from './icons.js';
 import {
@@ -15,12 +14,8 @@ import {
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================
-  // 1. THREE.JS HERO GLOBE & SCROLL-ASSEMBLY INITIALIZATION
+  // 1. THREE.JS SCROLL-ASSEMBLY INITIALIZATION
   // ==========================================================
-  const heroGlobeCanvas = document.getElementById('asco-hero-globe');
-  if (heroGlobeCanvas) {
-    initHeroGlobe(heroGlobeCanvas);
-  }
   const canvas = document.getElementById('isaco-3d-canvas');
   const assemblyStage = document.getElementById('assembly-stage');
   const progressBar = document.getElementById('assembly-progress-bar');

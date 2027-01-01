@@ -118,15 +118,24 @@
   <!-- ==================== PAGE: HOME ==================== -->
   <main id="page-home" class="page-view">
 
-  <!-- Cinematic Full-Bleed Hero Section (ASCO Mockup Layout) -->
-  <section class="relative overflow-hidden asco-hero-bg pt-14 pb-10 lg:pt-20 lg:pb-14 border-b border-white/10">
-    <!-- Subtle luminous orbital energy rings matching mockup aesthetic -->
-    <div class="asco-orbit-ring -left-40 -top-24 w-[520px] h-[520px] opacity-60"></div>
-    <div class="asco-orbit-ring -left-24 -top-8 w-[380px] h-[380px] opacity-40" style="border-color: rgba(56,189,248,0.28);"></div>
-    <div class="asco-orbit-ring -right-48 bottom-0 w-[460px] h-[460px] opacity-40"></div>
+  <!-- Cinematic Full-Bleed Hero Section (ASCO Mockup Layout with Animated Car & Globe) -->
+  <section class="relative overflow-hidden asco-hero-bg pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-white/10">
+    <!-- Animated Car-driving-toward-Globe Background Layer (hidden automatically in Light Mode) -->
+    <div class="asco-hero-media absolute inset-0 pointer-events-none overflow-hidden z-0">
+      <img
+        src="./assets/hero-car-globe.jpg"
+        alt="ASCO automotive network"
+        class="asco-hero-drive-img w-full h-full object-cover object-[28%_58%] lg:object-[18%_60%] opacity-90"
+      />
+      <!-- Subtle animated light streak sweeping across horizon -->
+      <div class="asco-light-streak"></div>
+      <!-- Seamless midnight gradient vignette for razor-sharp RTL text contrast -->
+      <div class="absolute inset-0 bg-gradient-to-l from-[#030711] via-[#040914]/75 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#040914] via-transparent to-[#040914]/55"></div>
+    </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[380px] lg:min-h-[440px]">
         <!-- Hero Typography Column -->
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-[#e5b85c]/35 backdrop-blur-md text-xs font-bold text-[#f0cb7a]">
@@ -169,13 +178,8 @@
           </div>
         </div>
 
-        <!-- Animated 3D Networked Globe (Three.js — zero extra image weight!) -->
-        <div class="lg:col-span-5 relative flex items-center justify-center">
-          <div class="relative w-full h-[320px] sm:h-[400px] lg:h-[440px]">
-            <div class="absolute inset-8 rounded-full bg-[#e5b85c]/10 blur-3xl pointer-events-none"></div>
-            <canvas id="asco-hero-globe" class="w-full h-full block"></canvas>
-          </div>
-        </div>
+        <!-- Open breathing room showcasing the animated car & globe hero background -->
+        <div class="lg:col-span-5 h-44 sm:h-64 lg:h-[360px] pointer-events-none"></div>
       </div>
 
       <!-- Integrated 5-Column Glassmorphic Feature Bar (Exact Mockup #2 & #8 Style) -->
